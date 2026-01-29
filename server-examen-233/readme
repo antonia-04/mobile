@@ -1,0 +1,47 @@
+Aplicatie Manager Depozit - Offline First & Live Search
+
+O companie de logistica doreste o aplicatie pentru gestionarea pachetelor in depozit,
+un pachet avand {id, code, name, status }.
+Modelul aplicatiei este "Offline-First" pentru sarcinile active, dar conectat la server pentru cautarea in baza de date globala.
+
+Arhitectura datelor:
+1.  **Worklist (Local & Persistent):** Lista pachetelor la care utilizatorul lucreaza curent. Aceste date trebuie salvate local pe dispozitiv (SQLite/Room/AsyncStorage) si trebuie sa fie disponibile fara internet.
+2.  **Global Catalog (Server - Paginat):** Baza de date cu toate pachetele din depozit. Accesibila doar online prin HTTP.
+
+Cerinte functionale:
+
+1.  **Worklist (Ecran Principal):**
+    - Afiseaza lista pachetelor salvate local.
+    - La prima rulare este goala.
+    - **Persistenta:** Datele de aici nu se pierd la inchiderea aplicatiei.
+    - Fiecare element are un status local: `picked` (preluat) sau `packed` (impachetat).
+    - Permite schimbarea statusului (ex: click pe un buton "Pack" schimba statusul local si updateaza UI-ul instant). [2p]
+
+2.  **Catalog Global (Ecran Secundar):**
+    - Lista paginata cu toate pachetele de pe server (`GET /packages?page=1`).
+    - **Search:** Bara de cautare sus. Cand utilizatorul scrie, se face request la server (`GET /packages?page=1&q=...`) pentru a filtra rezultatele.
+    - **Infinite Scroll:** Incarcare dinamica a paginilor urmatoare. [2p]
+
+3.  **Adaugare in Worklist:**
+    - Din ecranul Catalog, fiecare produs are un buton "Add to Worklist".
+    - La apasare, produsul este copiat in baza de date locala (Worklist).
+    - Utilizatorul este notificat (Toast) si butonul devine "Added". [1p]
+
+4.  **Sincronizare (Sync):**
+    - In ecranul Worklist, exista un buton "Sync".
+    - La apasare, aplicatia parcurge elementele locale cu status `packed` si trimite un `POST /sync`
+    pentru fiecare catre server, incluzand in corpul cererii { code }.
+    - Daca serverul raspunde cu succes, elementul este sters din lista locala (sarcina completa). [1p]
+
+5.  **WebSocket (Notificari Live):**
+    - Aplicatia sta conectata la `ws://localhost:3000`.
+    - Daca un pachet care se afla in Worklist-ul utilizatorului (dar nu a fost inca procesat) este "Anulat" de catre server (prin WS event: `packageCancelled`),
+      utilizatorul trebuie sa primeasca o alerta vizuala, iar pachetul trebuie marcat ca "ANULAT" in lista locala (sau sters). [2p]
+
+6.  **Grafic/Statistica (Local):**
+    - Un element vizual simplu (text sau progress bar) in Worklist care arata progresul:
+      "Pachete procesate: X din Y". Se calculeaza pe baza datelor locale. [1p]
+
+7.  **Erori & Validari:**
+    - Daca la Sync serverul da eroare pentru un pachet, acesta ramane in lista locala si apare marcat cu rosu.
+    - Nu se permite adaugarea aceluiasi pachet de doua ori in Worklist. [1p]

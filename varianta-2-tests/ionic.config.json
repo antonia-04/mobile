@@ -1,0 +1,7 @@
+{
+  "name": "varianta-2-tests",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

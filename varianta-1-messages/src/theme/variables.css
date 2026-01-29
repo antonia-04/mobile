@@ -1,0 +1,17 @@
+/* For information on how to create your own theme, please refer to:
+http://ionicframework.com/docs/theming/ */
+
+/* Animatie pentru mesajele necitite */
+.unread-animation {
+    font-weight: 900;
+    color: black;
+    /* Animatia ruleaza 1s si pastreaza starea finala,
+       dar logica React va scoate clasa oricum dupa 1s */
+    transition: font-weight 0.3s ease-out;
+}
+
+/* Status indicator */
+.status-badge {
+    margin-left: 10px;
+    font-size: 12px;
+}

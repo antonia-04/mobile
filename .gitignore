@@ -1,0 +1,26 @@
+# --- Dependinte (CEL MAI IMPORTANT) ---
+node_modules/
+**/node_modules/
+npm-debug.log
+**/npm-debug.log
+
+# --- Build-uri si Distributie ---
+build/
+**/build/
+dist/
+**/dist/
+www/
+**/www/
+.angular/
+
+# --- IDE & Editor (WebStorm, VS Code, OS) ---
+.idea/
+**/.idea/
+*.iml
+*.iws
+.DS_Store
+Thumbs.db
+
+# --- Fisiere de Mediu (Secrete) ---
+.env
+.env.local

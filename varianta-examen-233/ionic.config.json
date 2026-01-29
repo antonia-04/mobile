@@ -1,0 +1,7 @@
+{
+  "name": "varianta-examne-232",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

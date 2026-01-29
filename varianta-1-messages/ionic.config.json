@@ -1,0 +1,7 @@
+{
+  "name": "varianta-1-messages",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
