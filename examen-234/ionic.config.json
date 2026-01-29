@@ -1,0 +1,7 @@
+{
+  "name": "examen-234",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
