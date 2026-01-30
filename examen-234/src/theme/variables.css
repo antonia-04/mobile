@@ -1,2 +1,249 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+
+/** White and Purple Theme **/
+:root {
+  /** Primary - Purple Palette **/
+  --ion-color-primary: #8b5cf6;
+  --ion-color-primary-rgb: 139, 92, 246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #7a51d8;
+  --ion-color-primary-tint: #9770f7;
+
+  /** Secondary - Light Purple **/
+  --ion-color-secondary: #a78bfa;
+  --ion-color-secondary-rgb: 167, 139, 250;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #937adc;
+  --ion-color-secondary-tint: #b099fb;
+
+  /** Tertiary - Deep Purple **/
+  --ion-color-tertiary: #6d28d9;
+  --ion-color-tertiary-rgb: 109, 40, 217;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #6024bf;
+  --ion-color-tertiary-tint: #7c3edd;
+
+  /** Success **/
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0ea372;
+  --ion-color-success-tint: #28c194;
+
+  /** Warning **/
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #d88b0a;
+  --ion-color-warning-tint: #f6a823;
+
+  /** Danger **/
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  /** Light - Very Light Purple Tint **/
+  --ion-color-light: #f5f3ff;
+  --ion-color-light-rgb: 245, 243, 255;
+  --ion-color-light-contrast: #5b21b6;
+  --ion-color-light-contrast-rgb: 91, 33, 182;
+  --ion-color-light-shade: #d8d6e0;
+  --ion-color-light-tint: #f6f4ff;
+
+  /** Medium - Soft Purple Gray **/
+  --ion-color-medium: #c4b5fd;
+  --ion-color-medium-rgb: 196, 181, 253;
+  --ion-color-medium-contrast: #5b21b6;
+  --ion-color-medium-contrast-rgb: 91, 33, 182;
+  --ion-color-medium-shade: #ac9fdf;
+  --ion-color-medium-tint: #cabcfd;
+
+  /** Dark - Deep Purple **/
+  --ion-color-dark: #5b21b6;
+  --ion-color-dark-rgb: 91, 33, 182;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #501da0;
+  --ion-color-dark-tint: #6b37bd;
+
+  /** Background Colors **/
+  --ion-background-color: #ffffff;
+  --ion-background-color-rgb: 255, 255, 255;
+
+  --ion-text-color: #3f3f46;
+  --ion-text-color-rgb: 63, 63, 70;
+
+  --ion-border-color: #e5e7eb;
+
+  /** Toolbar **/
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-border-color: #e9d5ff;
+  --ion-toolbar-color: #5b21b6;
+  --ion-toolbar-segment-color: #5b21b6;
+  --ion-toolbar-segment-color-checked: #8b5cf6;
+
+  /** Item **/
+  --ion-item-background: #ffffff;
+  --ion-item-border-color: #ede9fe;
+
+  /** Card **/
+  --ion-card-background: #ffffff;
+}
+
+/** Additional Custom Styling **/
+ion-header {
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.1);
+}
+
+ion-toolbar {
+  --background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%);
+  border-bottom: 2px solid #e9d5ff !important;
+}
+
+ion-title {
+  font-weight: 700;
+  color: #6d28d9;
+  letter-spacing: 0.5px;
+}
+
+ion-button {
+  --border-radius: 8px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+ion-button[color="primary"] {
+  --background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  --box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3);
+}
+
+ion-button[color="primary"]:hover {
+  --background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+}
+
+ion-item {
+  --background: #ffffff;
+  --border-color: #ede9fe;
+  --border-width: 1px;
+  --border-style: solid;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+ion-list {
+  background: transparent;
+  padding: 12px;
+}
+
+ion-list-header {
+  font-weight: 700;
+  color: #6d28d9;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+ion-badge {
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 12px;
+}
+
+ion-badge[color="success"] {
+  --background: #10b981;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+ion-badge[color="danger"] {
+  --background: #ef4444;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+ion-badge[color="warning"] {
+  --background: #f59e0b;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+ion-badge[color="medium"] {
+  --background: #a78bfa;
+  --color: #ffffff;
+  box-shadow: 0 2px 4px rgba(167, 139, 250, 0.3);
+}
+
+ion-input {
+  --background: #faf5ff;
+  --border-color: #e9d5ff;
+  --border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+ion-content {
+  --background: linear-gradient(180deg, #ffffff 0%, #faf5ff 100%);
+}
+
+ion-footer {
+  box-shadow: 0 -2px 8px rgba(139, 92, 246, 0.1);
+}
+
+ion-footer ion-toolbar {
+  --background: #ffffff;
+  border-top: 2px solid #e9d5ff !important;
+  padding: 8px 0;
+}
+
+ion-progress-bar {
+  --background: #ede9fe;
+  --progress-background: linear-gradient(90deg, #8b5cf6 0%, #a78bfa 100%);
+  height: 4px;
+}
+
+ion-note {
+  color: #6d28d9;
+  font-size: 0.875rem;
+}
+
+/* Selected Product Box Styling */
+.selected-product-box {
+  margin-top: 16px;
+  border: 2px solid #8b5cf6;
+  border-radius: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg, #faf5ff 0%, #ffffff 100%);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+}
+
+/* Search Results List */
+.search-results-list {
+  border: 2px solid #e9d5ff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+}
+
+/* Inventory Item Cards */
+.inventory-item {
+  background: #ffffff;
+  border: 1px solid #ede9fe;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  padding: 12px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(139, 92, 246, 0.08);
+}
+
+.inventory-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+  border-color: #8b5cf6;
+}
+
